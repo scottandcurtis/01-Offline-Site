@@ -1,0 +1,46 @@
+# Netlify settings for the TUNED 01 OFFLINE site (static, no build step)
+[build]
+  publish = "."
+  command = ""
+
+# Real URLs for the policy pages (the site shows them as in-page views)
+[[redirects]]
+  from = "/privacy"
+  to = "/#privacy"
+  status = 301
+[[redirects]]
+  from = "/terms"
+  to = "/#terms"
+  status = 301
+[[redirects]]
+  from = "/cookies"
+  to = "/#cookies"
+  status = 301
+[[redirects]]
+  from = "/refunds"
+  to = "/#refunds"
+  status = 301
+[[redirects]]
+  from = "/shipping"
+  to = "/#shipping"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
+    # Only this site and Shopify's Storefront API can be contacted from the page.
+    # If you add Meta Pixel / GA4 later, add their domains here too.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.myshopify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+[[headers]]
+  for = "/js/config.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

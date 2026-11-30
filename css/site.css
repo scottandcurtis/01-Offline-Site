@@ -254,6 +254,8 @@ main{display:block}
 .cart__panel{position:absolute;right:0;top:0;bottom:0;width:min(100%,440px);background:var(--ink2);border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:20px;overflow:auto}
 .cart__head{display:flex;justify-content:space-between;align-items:center}
 .cart__line{display:grid;gap:8px;border:1px solid var(--line);padding:16px}
+.cart__row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.qty button[disabled]{opacity:.35;cursor:default}
 .cart__foot{margin-top:auto;display:grid;gap:12px}
 
 /* consent */

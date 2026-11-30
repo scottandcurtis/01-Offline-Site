@@ -594,7 +594,8 @@
     function render() {
       $$('[data-cart-count]').forEach(function (n) { n.textContent = qty; });
       $('#cart-empty').hidden = qty > 0; $('#cart-line').hidden = qty === 0;
-      $('#cart-qty').textContent = qty;
+      $('#cart-qty').value = qty || 1;
+      $('#cart-dec').disabled = qty <= 1; $('#cart-inc').disabled = qty >= 10;
       if (Shop.on) $('#checkout').disabled = qty === 0;
       store.set('tuned.cart', { qty: qty });
     }
@@ -613,15 +614,22 @@
         $('#cart-status').textContent = 'Added. Cart now holds ' + qty + '.';
       });
       $('#cart-remove').addEventListener('click', function () { qty = 0; render(); });
+      var cq = $('#cart-qty');
+      function setQty(n) { qty = Math.min(10, Math.max(1, Math.round(n) || 1)); render(); $('#cart-status').textContent = 'Cart now holds ' + qty + '.'; }
+      $('#cart-dec').addEventListener('click', function () { setQty(qty - 1); });
+      $('#cart-inc').addEventListener('click', function () { setQty(qty + 1); });
+      cq.addEventListener('change', function () { setQty(+cq.value); });
       var co = $('#checkout'), note = $('#checkout-note');
       co.addEventListener('click', function () {
         if (!Shop.on || !qty) return;
-        co.disabled = true; co.textContent = 'Opening secure checkout…'; note.hidden = true;
+        co.disabled = true; co.textContent = 'Loading…'; note.hidden = true;
         Shop.checkout(qty).then(function (url) { window.location.href = url; }).catch(function () {
           co.disabled = false; co.textContent = 'Checkout';
           note.textContent = 'Checkout could not be opened. Please try again in a moment.'; note.hidden = false;
         });
       });
+      // coming back from Shopify with the Back button: reset the button, not stuck on "Loading…"
+      window.addEventListener('pageshow', function () { if (Shop.on) { co.textContent = 'Checkout'; co.disabled = qty === 0; } });
       $$('[data-cart-open]').forEach(function (b) { b.addEventListener('click', open); });
       $('#cart-close').addEventListener('click', close);
       $('#cart-scrim').addEventListener('click', close);

@@ -1,0 +1,42 @@
+[build]
+  command = "unzip -oq tuned-offline-site.zip 'tuned-offline-site/index.html' 'tuned-offline-site/css/*' 'tuned-offline-site/js/*' 'tuned-offline-site/img/*'"
+  publish = "tuned-offline-site"
+
+[[redirects]]
+  from = "/privacy"
+  to = "/#privacy"
+  status = 301
+[[redirects]]
+  from = "/terms"
+  to = "/#terms"
+  status = 301
+[[redirects]]
+  from = "/cookies"
+  to = "/#cookies"
+  status = 301
+[[redirects]]
+  from = "/refunds"
+  to = "/#refunds"
+  status = 301
+[[redirects]]
+  from = "/shipping"
+  to = "/#shipping"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.myshopify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+[[headers]]
+  for = "/js/config.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

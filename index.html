@@ -467,10 +467,17 @@
     <p id="cart-empty">Your cart is empty.</p>
     <div class="cart__line" id="cart-line" hidden>
       <strong>TUNED 01 OFFLINE — Chocolate, 450g</strong>
-      <span>Quantity: <span id="cart-qty">0</span></span>
       <span data-price></span>
       <span class="fine">Express Post included</span>
-      <button class="linklike" type="button" id="cart-remove" style="color:var(--blue)">Remove</button>
+      <div class="cart__row">
+        <label class="sr" for="cart-qty">Quantity in cart</label>
+        <div class="qty">
+          <button type="button" id="cart-dec" aria-label="Decrease quantity">−</button>
+          <input id="cart-qty" type="number" inputmode="numeric" min="1" max="10" value="1">
+          <button type="button" id="cart-inc" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="linklike" type="button" id="cart-remove" style="color:var(--blue)">Remove</button>
+      </div>
     </div>
     <p class="sr" id="cart-status" role="status" aria-live="polite"></p>
     <div class="cart__foot">
